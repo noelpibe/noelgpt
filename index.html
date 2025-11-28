@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Inteligente de Marketing – AI Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        margin:0;
+        padding:0;
+        background:#f4f4f4;
+        color:#222;
+    }
+    header{
+        background:#1f1f1f;
+        color:white;
+        padding:20px;
+        text-align:center;
+        font-size:24px;
+        font-weight:bold;
+    }
+    .container{
+        padding:20px;
+        max-width:1100px;
+        margin:auto;
+    }
+    .card{
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        margin-bottom:20px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+    .btn{
+        padding:10px 15px;
+        background:#222;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    }
+    input, textarea, select{
+        width:100%;
+        padding:10px;
+        margin-top:10px;
+        margin-bottom:15px;
+        border-radius:5px;
+        border:1px solid #ccc;
+    }
+    #chatbox{
+        height:200px;
+        overflow-y:auto;
+        background:#fafafa;
+        border-radius:8px;
+        padding:10px;
+        border:1px solid #ddd;
+    }
+    .msg{
+        margin:5px 0;
+        padding:8px;
+        background:#e9e9e9;
+        border-radius:5px;
+    }
+    .msg.bot{ background:#d7ffd7; }
+</style>
+</head>
+
+<body>
+
+<header>🔥 Dashboard Inteligente de Marketing – All-In-One</header>
+
+<div class="container">
+
+    <!-- CHATBOT -->
+    <div class="card">
+        <h2>🤖 Chatbot Inteligente</h2>
+        <div id="chatbox"></div>
+
+        <input id="userMsg" placeholder="Escribe tu mensaje...">
+        <button class="btn" onclick="sendMsg()">Enviar</button>
+    </div>
+
+    <!-- FORMULARIO EMAIL MARKETING -->
+    <div class="card">
+        <h2>📩 Formulario de Captura (Compatible con Zapier / Systeme.io)</h2>
+        <form id="emailForm">
+            <label>Nombre</label>
+            <input name="nombre" required>
+            <label>Email</label>
+            <input name="email" type="email" required>
+            <button class="btn" type="submit">Enviar</button>
+        </form>
+        <p id="formMsg"></p>
+    </div>
+
+    <!-- SEO TOOL -->
+    <div class="card">
+        <h2>🔎 Herramienta SEO: Visitas, Búsquedas y Palabras Clave</h2>
+        <p>Visitas totales: <span id="visitas"></span></p>
+        <p>Canal de acceso: <span id="origen"></span></p>
+        <input id="keywordInput" placeholder="Ingresa una palabra clave">
+        <button class="btn" onclick="analizarSEO()">Analizar</button>
+        <p id="seoResult"></p>
+    </div>
+
+    <!-- CALCULADORA INFOPRODUCTOS -->
+    <div class="card">
+        <h2>📊 Calculadora de Infoproductos (20 características)</h2>
+        <textarea id="producto" placeholder="Ingresa URL o nombre del infoproducto"></textarea>
+        <button class="btn" onclick="calcularProducto()">Calcular</button>
+        <p id="calcResult"></p>
+    </div>
+
+</div>
+
+<script>
+// ------------------------------
+// CHATBOT BÁSICO FRONT-END
+// ------------------------------
+function sendMsg(){
+    let msg = document.getElementById("userMsg").value;
+    if(msg.trim()==="") return;
+
+    let box = document.getElementById("chatbox");
+    box.innerHTML += `<div class="msg"><b>Tú:</b> ${msg}</div>`;
+    document.getElementById("userMsg").value = "";
+
+    // Respuesta simulada del bot
+    setTimeout(()=>{
+        box.innerHTML += `<div class="msg bot"><b>Bot:</b> Estoy procesando tu consulta. (Simulación)</div>`;
+        box.scrollTop = box.scrollHeight;
+    },500);
+}
+
+// ------------------------------
+// FORMULARIO EMAIL MARKETING
+// ------------------------------
+document.getElementById("emailForm").addEventListener("submit", e=>{
+    e.preventDefault();
+
+    // Aquí puedes conectar con ZAPIER o SYSTEME.IO
+    // Ejemplos de endpoints:
+    // Zapier Webhook: https://hooks.zapier.com/hooks/catch/xxxxxxx
+    // Systeme.io: https://api.systeme.io/form/xxxxxxx
+
+    document.getElementById("formMsg").innerText = 
+        "¡Datos enviados! (Simulación – Conecta tu webhook)";
+});
+
+// ------------------------------
+// CONTADOR DE VISITAS + ORIGEN
+// ------------------------------
+let visitas = localStorage.getItem("visitas") || 0;
+visitas++;
+localStorage.setItem("visitas", visitas);
+document.getElementById("visitas").innerText = visitas;
+
+let origen = document.referrer ? document.referrer : "Acceso directo";
+document.getElementById("origen").innerText = origen;
+
+// ------------------------------
+// SEO ANALYZER SIMPLIFICADO
+// ------------------------------
+function analizarSEO(){
+    let kw = document.getElementById("keywordInput").value.trim();
+    if(kw==="") return;
+
+    let score = Math.floor(Math.random()*100);
+    document.getElementById("seoResult").innerHTML = 
+        `Palabra clave: <b>${kw}</b><br>Puntaje SEO estimado: <b>${score}%</b>`;
+}
+
+// ------------------------------
+// CALCULADORA DE INFOPRODUCTOS
+// ------------------------------
+function calcularProducto(){
+    let producto = document.getElementById("producto").value.trim();
+    if(producto==="") return;
+
+    // Simulación de 20 factores:
+    let total = 0;
+    for(let i=0;i<20;i++){ total += Math.floor(Math.random()*100); }
+
+    let promedio = Math.round(total/20);
+
+    let estado = 
+        promedio < 25 ? "Malo" :
+        promedio < 50 ? "Regular" :
+        promedio < 75 ? "Bueno"  :
+        promedio < 90 ? "Muy bueno" : "Excelente";
+
+    document.getElementById("calcResult").innerHTML =
+        `Resultado para <b>${producto}</b>:<br>
+        Promedio: <b>${promedio}%</b><br>
+        Clasificación: <b>${estado}</b>`;
+}
+</script>
+
+</body>
+</html>
